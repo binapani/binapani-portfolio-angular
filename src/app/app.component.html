@@ -1,109 +1,861 @@
+
+<!-- ================================= -->
+<!-- HEADER / NAVIGATION -->
+<!-- ================================= -->
+
 <header class="topbar">
-  <a class="brand" href="#home" (click)="$event.preventDefault(); scrollTo('home')">
-    <span class="brand-mark">✦</span><span>Bina Pani</span>
+
+  <a class="brand" href="#home"
+     (click)="$event.preventDefault(); scrollTo('home')">
+    <span class="brand-mark">✦</span>
+    <span>Bina Pani</span>
   </a>
-  <nav>
+
+  <nav aria-label="Main navigation">
     @for (item of nav; track item) {
-      <a [class.active]="item === 'Home'" [href]="'#' + item.toLowerCase()" (click)="$event.preventDefault(); scrollTo(item)">{{ item }}</a>
+      <a
+        [class.active]="item === 'Home'"
+        [href]="'#' + item.toLowerCase()"
+        (click)="$event.preventDefault(); scrollTo(item)">
+        {{ item }}
+      </a>
     }
   </nav>
+
   <div class="top-actions">
-    <a class="github" href="https://github.com/binapani" target="_blank" aria-label="GitHub">◉</a>
-    <button class="outline-btn">Resume <span>↓</span></button>
+
+    <a class="github"
+       href="https://github.com/binapani"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="GitHub">
+      ◉
+    </a>
+
+    <a class="outline-btn"
+       href="assets/docs/Binapani-Devi-Resume.pdf"
+       download="Binapani-Devi-Resume.pdf">
+      Resume <span>↓</span>
+    </a>
+
   </div>
+
 </header>
 
+
 <main>
+
+  <!-- ================================= -->
+  <!-- HERO SECTION -->
+  <!-- ================================= -->
+
   <section id="home" class="hero section-shell">
+
     <div class="hero-art"></div>
+
     <div class="hero-copy">
-      <p class="eyebrow">AI ARCHITECT <span>|</span> SOFTWARE ENGINEER <span>|</span> PRODUCT BUILDER</p>
+
+      <p class="eyebrow">
+        AI ARCHITECT
+        <span>|</span>
+        SOFTWARE ENGINEER
+        <span>|</span>
+        PRODUCT BUILDER
+      </p>
+
       <h1>Bina Pani</h1>
-      <h2>Building <span>AI-powered</span><br>products that create impact</h2>
-      <p class="lead">14+ years of experience in software development, architecture and building real-world applications. Currently focused on Generative AI, RAG, AI Agents, .NET, Angular, Python and Cloud.</p>
+
+      <h2>
+        Building <span>AI-powered</span><br>
+        products that create impact
+      </h2>
+
+      <p class="lead">
+        Software engineering professional with 14+ years of
+        experience building enterprise applications and
+        technology solutions.
+
+        Currently focused on Generative AI, RAG, AI Agents,
+        .NET, Angular, Python and Cloud architecture.
+      </p>
+
       <div class="hero-buttons">
-        <button class="primary-btn" (click)="scrollTo('projects')">View Projects <span>→</span></button>
-        <button class="outline-btn">Download Resume <span>↓</span></button>
+
+        <button class="primary-btn"
+                (click)="scrollTo('projects')">
+          View Projects <span>→</span>
+        </button>
+
+        <a class="outline-btn"
+           href="assets/docs/Binapani-Devi-Resume.pdf"
+           download="Binapani-Devi-Resume.pdf">
+          Download Resume <span>↓</span>
+        </a>
+
       </div>
+
       <div class="stats">
-        <div><strong>14+</strong><small>Years Experience</small></div>
-        <div><strong>25+</strong><small>Projects</small></div>
-        <div><strong>AI</strong><small>Focus Area</small></div>
-        <div><strong>2</strong><small>Products</small></div>
+
+        <div>
+          <strong>14+</strong>
+          <small>Years Experience</small>
+        </div>
+
+        <div>
+          <strong>AI</strong>
+          <small>Focus Area</small>
+        </div>
+
+        <div>
+          <strong>Full Stack</strong>
+          <small>Engineering</small>
+        </div>
+
+        <div>
+          <strong>2</strong>
+          <small>Key Products</small>
+        </div>
+
       </div>
+
     </div>
+
+
     <div class="hero-visual">
+
       <div class="portrait-frame">
-        <div class="portrait-placeholder"><span>YOUR<br>PHOTO</span></div>
-        <div class="paint paint-a"></div><div class="paint paint-b"></div><div class="paint paint-c"></div>
+
+        <img
+          class="hero-portrait"
+          src="assets/images/porfessional_look.png"
+          alt="Bina Pani - Software Engineer and AI Architect"
+        />
+
+        <div class="paint paint-a"></div>
+        <div class="paint paint-b"></div>
+        <div class="paint paint-c"></div>
+
       </div>
-      <div class="signature">Colors<br><em>That Speak</em> <span>♥</span></div>
+
+      <div class="signature">
+        Colors<br>
+        <em>That Speak</em>
+        <span>♥</span>
+      </div>
+
     </div>
+
+
     <div class="focus-list">
+
       <div>✦ <span>AI / GenAI</span></div>
       <div>♙ <span>.NET &amp; Angular</span></div>
       <div>☁ <span>Cloud (Azure / AWS)</span></div>
       <div>◉ <span>Game Development</span></div>
-      <div>♟ <span>Entrepreneur</span></div>
+      <div>♟ <span>Product Builder</span></div>
       <div>◈ <span>Continuous Learner</span></div>
+
     </div>
+
   </section>
 
-  <section id="about" class="grid-3 section-shell section-gap">
-    <article class="glass about-card">
-      <div class="section-heading"><h3>About Me</h3><a href="#contact">More →</a></div>
-      <div class="about-body"><div class="about-photo">BINA<br>PANI</div><p>I am a software engineer, aspiring AI Architect and product builder with 14+ years of experience in technology. I love solving real-world problems and building products that create value.</p></div>
-      <div class="traits"><span>✿<b>Problem Solver</b></span><span>♧<b>Product Builder</b></span><span>♧<b>Creative Thinker</b></span><span>♙<b>Lifelong Learner</b></span></div>
-    </article>
-    <article id="skills" class="glass skills-card">
-      <div class="section-heading"><h3>Key Skills</h3><a href="#skills">View All Skills →</a></div>
-      <div class="skill-group"><label>AI / GenAI</label><div class="chips"><span>◉ LLM</span><span>◉ RAG</span><span>◉ LangGraph</span><span>◉ LangChain</span><span>◉ Ollama</span><span>◉ Vector DB</span></div></div>
-      <div class="skill-group"><label>Backend</label><div class="chips"><span>.NET</span><span>ASP.NET Core</span><span>C#</span><span>Python</span><span>FastAPI</span><span>SQL Server</span></div></div>
-      <div class="skill-group"><label>Frontend</label><div class="chips"><span>Angular</span><span>TypeScript</span><span>HTML</span><span>SCSS</span><span>RxJS</span><span>Ionic</span></div></div>
-      <div class="skill-group"><label>☁ Cloud / DevOps</label><div class="chips"><span>Azure</span><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>GitHub</span></div></div>
-    </article>
-    <article id="experience" class="glass experience-card">
-      <div class="section-heading"><h3>Professional Experience</h3><a href="#experience">View Full Timeline →</a></div>
-      <div class="timeline">
-        <div class="timeline-item"><i></i><div><b>2022 – Oct 2024</b><strong>Hays Business Solution India</strong><small>Principal Software Engineer</small><p>Enterprise .NET and Angular applications, architecture, performance and cloud migration.</p></div></div>
-        <div class="timeline-item"><i></i><div><b>2018 – 2022</b><strong>Cognizant</strong><small>Software Engineer / Product Analyst</small><p>Enterprise applications, business workflows and UI modules across .NET, Angular and SQL Server.</p></div></div>
-        <div class="timeline-item"><i></i><div><b>Earlier Experience</b><strong>Various Companies</strong><small>Software Engineer</small><p>Foundation in enterprise software development, engineering practices and system design.</p></div></div>
+
+  <!-- ================================= -->
+  <!-- ABOUT / SKILLS / EXPERIENCE -->
+  <!-- ================================= -->
+
+  <section class="grid-3 section-shell section-gap">
+
+    <!-- ABOUT -->
+
+    <article id="about" class="glass about-card">
+
+      <div class="section-heading">
+        <h3>About Me</h3>
+        <a href="#contact"
+           (click)="$event.preventDefault(); scrollTo('contact')">
+          Connect →
+        </a>
       </div>
+
+      <div class="about-body">
+
+        <div class="about-photo">
+          <img
+            src="assets/images/porfessional_look.png"
+            alt="Bina Pani professional portrait"
+          />
+        </div>
+
+        <p>
+          I am a software engineer, technology enthusiast
+          and product builder with 14+ years of experience.
+
+          My journey spans enterprise software engineering,
+          full-stack development, cloud technologies and
+          emerging Generative AI solutions.
+
+          I enjoy solving real-world problems and transforming
+          ideas into useful technology products.
+        </p>
+
+      </div>
+
+      <!-- <div class="traits">
+        <span>✿<b>Problem Solver</b></span>
+        <span>♧<b>Product Builder</b></span>
+        <span>♧<b>Creative Thinker</b></span>
+        <span>♙<b>Lifelong Learner</b></span>
+      </div> -->
+      
+
+
+
+<div class="about-journey">
+
+  <h4>My Journey</h4>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <i></i>
+      <div>
+        <b>01</b>
+        <strong>Enterprise Engineering</strong>
+        <p>
+          14+ years building software solutions and enterprise applications.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+  <i></i>
+  <div>
+    <b>02</b>
+    <strong>AI Architecture & Innovation</strong>
+    <p>
+      Designing intelligent solutions with Generative AI,
+      LLMs, RAG, AI agents and enterprise architecture.
+    </p>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <i></i>
+  <div>
+    <b>03</b>
+    <strong>AI &amp; Cloud Architecture</strong>
+    <p>
+     
+  Designing intelligent enterprise solutions using
+  Generative AI, LLMs, AI Agents, OpenAI,
+  Microsoft Azure AI Foundry, AWS and
+  cloud-native architecture.
+
+    </p>
+  </div>
+</div>
+    <div class="timeline-item">
+      <i></i>
+      <div>
+        <b>04</b>
+        <strong>Independent Product Building</strong>
+        <p>
+          Turning ideas into products through NexaAI, Color Rush and Colors Lover.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
     </article>
+
+
+    <!-- SKILLS -->
+
+    
+<article id="skills" class="glass skills-card">
+
+  <div class="section-heading">
+    <h3>Technical Expertise</h3>
+    <a href="#projects">Applied in Projects →</a>
+  </div>
+
+  <div class="skill-group">
+    <label>AI / Generative AI</label>
+    <div class="chips">
+      <span>LLMs</span>
+      <span>RAG</span>
+      <span>AI Agents</span>
+      <span>LangChain</span>
+      <span>LangGraph</span>
+      <span>Embeddings</span>
+      <span>Vector Databases</span>
+      <span>Ollama</span>
+      <span>Azure AI Foundry</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <label>Backend & Architecture</label>
+    <div class="chips">
+      <span>C#</span>
+      <span>ASP.NET Core</span>
+      <span>Web API</span>
+      <span>Microservices</span>
+      <span>SOLID</span>
+      <span>Design Patterns</span>
+      <span>Clean Architecture</span>
+      <span>CQRS</span>
+      <span>Event-Driven Architecture</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <label>Frontend Engineering</label>
+    <div class="chips">
+      <span>Angular</span>
+      <span>TypeScript</span>
+      <span>React</span>
+      <span>RxJS</span>
+      <span>Angular Signals</span>
+      <span>JavaScript</span>
+      <span>HTML5</span>
+      <span>SCSS</span>
+      <span>Ionic</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <label>Cloud & DevOps</label>
+    <div class="chips">
+      <span>Azure</span>
+      <span>Azure App Service</span>
+      <span>Azure Functions</span>
+      <span>Azure AI Foundry</span>
+      <span>AWS</span>
+      <span>EC2</span>
+      <span>Docker</span>
+      <span>Kubernetes</span>
+      <span>GitHub Actions</span>
+      <span>CI/CD</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <label>Messaging & Distributed Systems</label>
+    <div class="chips">
+      <span>Apache Kafka</span>
+      <span>RabbitMQ</span>
+      <span>Azure Service Bus</span>
+      <span>Redis</span>
+      <span>Event Streaming</span>
+      <span>Message Queues</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <label>Databases, Python & Testing</label>
+    <div class="chips">
+      <span>SQL Server</span>
+      <span>PostgreSQL</span>
+      <span>SQLite</span>
+      <span>MongoDB</span>
+      <span>Python</span>
+      <span>FastAPI</span>
+      <span>Pytest</span>
+      <span>xUnit</span>
+      <span>Swagger</span>
+    </div>
+  </div>
+
+</article>
+
+
+
+    <!-- EXPERIENCE -->
+
+    <article id="experience" class="glass experience-card">
+
+      <div class="section-heading">
+        <h3>Professional Experience</h3>
+        <a href="#experience">Career Timeline →</a>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <i></i>
+          <div>
+            <b>Nov 2024 – May 2026</b>
+            <strong>Cognizant India</strong>
+            <small>Product Analyst – Technical</small>
+            <p>
+              Enterprise recruitment portal delivery,
+              technical issue resolution, code reviews
+              and client collaboration.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <i></i>
+          <div>
+            <b>2022 – Nov 2024</b>
+            <strong>Hays Business Solution India</strong>
+            <small>Principal Software Engineer</small>
+            <p>
+              Enterprise application development,
+              technical problem solving and engineering
+              delivery using .NET and Angular.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <i></i>
+          <div>
+            <b>2018 – 2022</b>
+            <strong>Infogain India</strong>
+            <small>Senior Consultant – Development</small>
+            <p>
+              Retail analytics, application security,
+              performance improvement, code reviews
+              and technical collaboration.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <i></i>
+          <div>
+            <b>2014 – 2018</b>
+            <strong>Ebix Software India</strong>
+            <small>System Analyst</small>
+            <p>
+              Insurance-product and enterprise
+              web application development.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <i></i>
+          <div>
+            <b>2012 – 2014</b>
+            <strong>NetCreativemind Solution</strong>
+            <small>Senior Software Developer</small>
+            <p>
+              Web application development and
+              maintenance using Microsoft technologies.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </article>
+
   </section>
+
+
+  <!-- ================================= -->
+  <!-- PERSONAL PROJECTS -->
+  <!-- ================================= -->
 
   <section id="projects" class="section-shell section-gap">
-    <div class="section-heading projects-heading"><div><h3>Projects</h3><div class="filters">@for (filter of filters; track filter) { <button [class.selected]="activeFilter === filter" (click)="setFilter(filter)">{{filter}}</button> }</div></div><a href="#projects">View All →</a></div>
-    <div class="project-grid">
-      @for (project of filteredProjects; track project.title) {
-        <article class="project-card" [class.featured]="project.featured">
-          <div class="project-preview"><span class="project-icon">{{project.icon}}</span><span class="preview-lines"></span></div>
-          <div class="project-content"><div class="project-title"><h4>{{project.title}}</h4>@if (project.featured) {<span>Featured</span>}</div><p>{{project.description}}</p><div class="tags">@for (tag of project.tags; track tag) {<span>{{tag}}</span>}</div><div class="card-actions"><a href="#contact">{{project.category === 'Business' ? 'Visit Site →' : 'GitHub →'}}</a>@if (project.featured) {<a class="live" href="#contact">Live Demo</a>}</div></div>
-        </article>
-      }
+
+    <div class="section-heading projects-heading">
+
+      <div>
+
+        <p class="eyebrow">
+          INDEPENDENT WORK &amp; ENTREPRENEURSHIP
+        </p>
+
+        <h3>Personal Products &amp; Projects</h3>
+
+        <p class="section-description">
+          Products, experiments and technology solutions
+          independently developed and explored.
+        </p>
+
+        <div class="filters">
+
+          @for (filter of filters; track filter) {
+
+            <button
+              [class.selected]="activeFilter === filter"
+              (click)="setFilter(filter)">
+              {{ filter }}
+            </button>
+
+          }
+
+        </div>
+
+      </div>
+
+      <span class="project-count">
+        {{ filteredProjects.length }} Projects
+      </span>
+
     </div>
+
+
+    <div class="project-grid">
+
+      @for (project of filteredProjects; track project.title) {
+
+        <article class="project-card">
+
+          <div class="project-preview">
+            <span class="project-icon">
+              {{ project.icon }}
+            </span>
+            <span class="preview-lines"></span>
+          </div>
+
+          <div class="project-content">
+
+            <div class="project-title">
+
+              <h4>{{ project.title }}</h4>
+
+              @if (project.featured) {
+                <span>Featured</span>
+              }
+
+            </div>
+
+            <p>{{ project.description }}</p>
+
+            <div class="tags">
+
+              @for (tag of project.tags; track tag) {
+                <span>{{ tag }}</span>
+              }
+
+            </div>
+
+            <div class="card-actions">
+
+              @if (project.githubUrl) {
+
+                <a
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  GitHub →
+                </a>
+
+              }
+
+              @if (project.demoUrl) {
+
+                <a
+                  class="live"
+                  [href]="project.demoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  Live Demo
+                </a>
+
+              }
+
+              @if (!project.githubUrl && !project.demoUrl) {
+
+                <span class="case-study-label">
+                  Personal Project
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
   </section>
+
+
+  <!-- ================================= -->
+  <!-- CORPORATE PROJECTS -->
+  <!-- ================================= -->
+
+  <section id="corporate-projects"
+           class="section-shell section-gap">
+
+    <div class="section-heading projects-heading">
+
+      <div>
+
+        <p class="eyebrow">
+          ENTERPRISE SOFTWARE ENGINEERING
+        </p>
+
+        <h3>Corporate Project Experience</h3>
+
+        <p class="section-description">
+          Selected enterprise projects delivered during
+          my professional career across different
+          business domains.
+        </p>
+
+      </div>
+
+      <span class="project-count">
+        {{ corporateProjects.length }} Projects
+      </span>
+
+    </div>
+
+
+    <div class="project-grid">
+
+      @for (
+        project of filteredCorporateProjects;
+        track project.title
+      ) {
+
+        <article class="project-card corporate-card">
+
+          <div class="project-preview">
+            <span class="project-icon">
+              {{ project.icon }}
+            </span>
+            <span class="preview-lines"></span>
+          </div>
+
+          <div class="project-content">
+
+            <div class="project-title">
+
+              <h4>{{ project.title }}</h4>
+
+              <span class="corporate-label">
+                Enterprise
+              </span>
+
+            </div>
+
+            <p>{{ project.description }}</p>
+
+            <div class="tags">
+
+              @for (tag of project.tags; track tag) {
+                <span>{{ tag }}</span>
+              }
+
+            </div>
+
+            <div class="card-actions">
+
+              <span class="case-study-label">
+                Professional Experience
+              </span>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- NEXAAI ARCHITECTURE -->
+  <!-- ================================= -->
 
   <section class="grid-2 section-shell section-gap">
+
     <article class="glass architecture">
-      <div class="section-heading"><h3>NexaAI Architecture</h3><a href="#projects">View Project →</a></div>
-      <div class="architecture-map">
-        <div class="arch-node top">Angular Client<br><small>(UI)</small></div>
-        <div class="connector v"></div>
-        <div class="arch-node core">ASP.NET Core API<br><small>(Backend)</small></div>
-        <div class="connector split"></div>
-        <div class="arch-row"><div class="arch-node purple">AI Agent<br><small>(LangGraph)</small></div><div class="arch-node purple">Business<br><small>Services</small></div><div class="arch-node green">Python FastAPI<br><small>(AI Service)</small></div></div>
-        <div class="arch-row bottom"><div class="arch-node violet">Vector DB<br><small>(FAISS)</small></div><div class="arch-node violet">LLM<br><small>(Ollama / Azure OpenAI)</small></div><div class="arch-node violet">External Tools<br><small>Search, APIs</small></div></div>
+
+      <div class="section-heading">
+        <h3>NexaAI Architecture</h3>
+        <a href="#projects"
+           (click)="$event.preventDefault(); scrollTo('projects')">
+          View Project →
+        </a>
       </div>
+
+      <div class="architecture-map">
+
+        <div class="arch-node top">
+          Angular Client<br>
+          <small>Frontend UI</small>
+        </div>
+
+        <div class="connector v"></div>
+
+        <div class="arch-node core">
+          ASP.NET Core API<br>
+          <small>Backend Services</small>
+        </div>
+
+        <div class="connector split"></div>
+
+        <div class="arch-row">
+
+          <div class="arch-node purple">
+            AI Agent<br>
+            <small>LangGraph</small>
+          </div>
+
+          <div class="arch-node purple">
+            Business<br>
+            <small>Services</small>
+          </div>
+
+          <div class="arch-node green">
+            Python FastAPI<br>
+            <small>AI Service</small>
+          </div>
+
+        </div>
+
+        <div class="arch-row bottom">
+
+          <div class="arch-node violet">
+            Vector DB<br>
+            <small>Vector Search</small>
+          </div>
+
+          <div class="arch-node violet">
+            LLM<br>
+            <small>Ollama / Azure OpenAI</small>
+          </div>
+
+          <div class="arch-node violet">
+            External Tools<br>
+            <small>APIs / Integrations</small>
+          </div>
+
+        </div>
+
+      </div>
+
     </article>
-    <article class="business-strip glass"><div class="business-art">COLORS<br><span>THAT SPEAK</span></div><div><h3>Colors Lover LLP</h3><p>Stationery | Printing | POD T-shirts | Computer Training</p><p>A small business venture spanning products, digital services and learning.</p><a href="#contact" class="dark-btn">Visit Site →</a></div></article>
+
+
+    <!-- COLORS LOVER -->
+
+    <!-- <article class="business-strip glass">
+
+      <div class="business-art">
+        COLORS<br>
+        <span>THAT SPEAK</span>
+      </div>
+
+      <div>
+
+        <h3>Colors Lover LLP</h3>
+
+        <p>
+          Entrepreneurship · E-commerce · Printing · Education
+        </p>
+
+        <p>
+          An entrepreneurial venture exploring creative
+          products, stationery, print-on-demand products
+          and computer education.
+        </p>
+
+        <a href="#projects"
+           class="dark-btn"
+           (click)="$event.preventDefault(); scrollTo('projects')">
+          Explore Projects →
+        </a>
+
+      </div>
+
+    </article> -->
+
   </section>
+
+
+  <!-- ================================= -->
+  <!-- CONTACT -->
+  <!-- ================================= -->
 
   <section id="contact" class="contact section-shell section-gap">
-    <div><p class="eyebrow">LET'S BUILD SOMETHING</p><h2>Turn ideas into<br><span>real products.</span></h2></div>
-    <div class="contact-card"><p>Open for opportunities in AI Architecture, .NET, Angular, Python and Cloud.</p><a href="mailto:binapani@example.com">✉ binapani@example.com</a><a href="https://github.com/binapani" target="_blank">◉ github.com/binapani</a><a href="#">in linkedin.com/in/binapani</a></div>
-    <button class="primary-btn">Open for Opportunities ✦</button>
+
+    <div>
+
+      <p class="eyebrow">
+        LET'S BUILD SOMETHING
+      </p>
+
+      <h2>
+        Turn ideas into<br>
+        <span>real products.</span>
+      </h2>
+
+      <p class="lead">
+        Interested in meaningful engineering challenges
+        and opportunities to build intelligent products.
+      </p>
+
+    </div>
+
+
+    <div class="contact-card">
+
+      <p>
+        Open to opportunities in AI Architecture,
+        .NET, Angular, Python and Cloud Engineering.
+      </p>
+
+      <a href="mailto:welcome2bina@gmail.com">
+        ✉ welcome2bina@gmail.com
+      </a>
+
+      <a href="https://github.com/binapani"
+         target="_blank"
+         rel="noopener noreferrer">
+        ◉ github.com/binapani
+      </a>
+
+      <a href="https://www.linkedin.com/in/binapani"
+         target="_blank"
+         rel="noopener noreferrer">
+        in LinkedIn Profile
+      </a>
+
+    </div>
+
+
+    <a
+      class="primary-btn"
+      href="mailto:welcome2bina@gmail.com">
+      Let's Connect ✦
+    </a>
+
   </section>
+
 </main>
 
-<footer>© 2026 Bina Pani · Built with Angular · AI / Software / Products</footer>
+
+<!-- ================================= -->
+<!-- FOOTER -->
+<!-- ================================= -->
+
+<footer>
+  © 2026 Bina Pani · Built with Angular · AI / Software / Products
+</footer>

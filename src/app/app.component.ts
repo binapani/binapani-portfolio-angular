@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -8,6 +9,8 @@ interface Project {
   tags: string[];
   featured?: boolean;
   icon: string;
+  githubUrl?: string;
+  demoUrl?: string;
 }
 
 @Component({
@@ -18,28 +21,225 @@ interface Project {
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  readonly nav = ['Home', 'About', 'Experience', 'Projects', 'Skills', 'Blog', 'Contact'];
-  activeFilter = 'All';
-  readonly filters = ['All', 'AI / GenAI', '.NET', 'Angular', 'Python', 'Game', 'Business', 'Other'];
 
-  readonly projects: Project[] = [
-    { title: 'NexaAI', category: 'AI / GenAI', description: 'Full-stack AI platform with RAG, AI agents and modern enterprise architecture.', tags: ['Angular', '.NET', 'Python', 'RAG'], featured: true, icon: '✦' },
-    { title: 'Color Rush', category: 'Game', description: '2D mobile arcade game built with Unity 6 and C# with color matching and level progression.', tags: ['Unity', 'C#', 'Mobile', 'Game'], featured: true, icon: '●' },
-    { title: 'LLM Chat API', category: '.NET', description: '.NET API integrated with local LLMs using Ollama and Qwen.', tags: ['.NET', 'Ollama', 'LLM', 'API'], icon: '◈' },
-    { title: 'Career Discovery API', category: 'Python', description: 'FastAPI backend exploring structured career discovery and AI-ready service design.', tags: ['Python', 'FastAPI', 'API'], icon: '⌁' },
-    { title: 'Colors Lover LLP', category: 'Business', description: 'A product and services venture spanning stationery, POD, printing and computer training.', tags: ['Business', 'Shopify', 'Products'], icon: '✿' },
-    { title: 'Wari Leirang', category: 'Other', description: 'Flutter/Dart OTT-style application concept for Manipuri stories and cultural content.', tags: ['Flutter', 'Dart', 'Mobile'], icon: '▶' }
+  readonly nav = [
+    'Home',
+    'About',
+    'Experience',
+    'Projects',
+    'Skills',
+    'Blog',
+    'Contact'
   ];
 
+  activeFilter = 'All';
+
+  readonly filters = [
+    'All',
+    'AI / GenAI',
+    'Python',
+    'Game',
+    'Business'
+  ];
+
+  // =====================================
+  // PERSONAL PRODUCTS & PROJECTS
+  // =====================================
+
+  readonly personalProjects: Project[] = [
+
+    {
+      title: 'NexaAI',
+      category: 'AI / GenAI',
+      description:
+        'Full-stack Generative AI platform integrating Angular, ASP.NET Core, Python FastAPI, LLMs and AI-powered workflows.',
+      tags: [
+        'Angular',
+        '.NET',
+        'Python',
+        'RAG',
+        'LangGraph',
+        'Ollama'
+      ],
+      featured: true,
+      icon: '✦',
+      githubUrl: 'https://github.com/binapani',
+       demoUrl: '' // Add deployed URL
+    },
+
+    {
+      title: 'LLM Chat API',
+      category: 'AI / GenAI',
+      description:
+        'Conversational AI application using ASP.NET Core Web API with locally hosted language models through Ollama and Qwen 2.5.',
+      tags: [
+        '.NET',
+        'C#',
+        'Ollama',
+        'Qwen',
+        'LLM',
+        'REST API'
+      ],
+      featured: true,
+      icon: '◈',
+      githubUrl: 'https://github.com/binapani',
+       demoUrl: '' // Add deployed URL
+    },
+
+    {
+      title: 'Career Discovery API',
+      category: 'Python',
+      description:
+        'Python FastAPI backend exploring structured career discovery, API development, validation and automated testing.',
+      tags: [
+        'Python',
+        'FastAPI',
+        'Pydantic',
+        'Pytest'
+      ],
+      icon: '⌁'
+    },
+
+    {
+      title: 'Color Rush',
+      category: 'Game',
+      description:
+        '2D mobile arcade game featuring color matching, falling obstacles, progressive levels, lives and power systems.',
+      tags: [
+        'Unity 6',
+        'C#',
+        '2D Game',
+        'Mobile'
+      ],
+      featured: true,
+      icon: '●',
+      githubUrl: 'https://github.com/binapani/color-rush-v1',
+       demoUrl: '' // Add deployed URL
+    },
+
+   
+
+  ];
+
+  // =====================================
+  // CORPORATE PROJECT EXPERIENCE
+  // =====================================
+
+  readonly corporateProjects: Project[] = [
+
+    {
+      title: 'OT2 - One Touch',
+      category: 'Recruitment',
+      description:
+        'Enterprise recruitment portal serving multiple regions across 32 countries. Contributed to project delivery, code reviews, client interaction and sprint execution.',
+      tags: [
+        'Angular 12',
+        'Java',
+        'Recruitment',
+        'Enterprise'
+      ],
+      featured: true,
+      icon: '🌐'
+    },
+
+    {
+      title: 'Retail on Connected Service',
+      category: 'Retail Analytics',
+      description:
+        'Enterprise retail analytics and reporting application supporting grocery retailers with business reporting and sales forecasting.',
+      tags: [
+        'C#',
+        'ASP.NET 4.5',
+        'SQL Server',
+        'SSAS',
+        'DevExpress'
+      ],
+      featured: true,
+      icon: '▥'
+    },
+
+    {
+      title: 'VSS - VitalSalesSuites',
+      category: 'Insurance',
+      description:
+        'Insurance comparison web portal supporting policy comparisons and report generation.',
+      tags: [
+        'MVC 4',
+        'jQuery',
+        'SQL Server'
+      ],
+      icon: '▤'
+    },
+
+    {
+      title: 'RRF - Robin Raina Foundation',
+      category: 'Social Impact',
+      description:
+        'Web application supporting foundation and orphanage services.',
+      tags: [
+        'ASP.NET MVC',
+        'Entity Framework',
+        'LINQ',
+        'SQL Server'
+      ],
+      icon: '♡'
+    },
+
+    {
+      title: 'WinFlex Product Conversion',
+      category: 'Insurance',
+      description:
+        'Insurance product development and conversion solutions for US insurance companies.',
+      tags: [
+        'ASP.NET',
+        'C#',
+        'SQL Server',
+        'AngularJS'
+      ],
+      icon: '▣'
+    }
+
+  ];
+
+  // =====================================
+  // PERSONAL PROJECT FILTERING
+  // =====================================
+
   get filteredProjects(): Project[] {
-    return this.activeFilter === 'All' ? this.projects : this.projects.filter(p => p.category === this.activeFilter);
+
+    if (this.activeFilter === 'All') {
+      return this.personalProjects;
+    }
+
+    return this.personalProjects.filter(
+      project => project.category === this.activeFilter
+    );
+
   }
 
-  scrollTo(id: string): void {
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
+  get filteredCorporateProjects(): Project[] {
+    return this.corporateProjects;
   }
 
   setFilter(filter: string): void {
     this.activeFilter = filter;
   }
+
+  // =====================================
+  // SMOOTH NAVIGATION
+  // =====================================
+
+  scrollTo(id: string): void {
+
+    const targetId = id.toLowerCase();
+
+    document
+      .getElementById(targetId)
+      ?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+
+  }
+
 }

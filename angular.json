@@ -19,7 +19,19 @@
     "polyfills": ["zone.js"],
     "tsConfig": "tsconfig.app.json",
     "inlineStyleLanguage": "scss",
-    "assets": ["src/assets"],
+    "assets": [
+  "src/assets",
+  {
+    "glob": "**/*",
+    "input": "src/app/images",
+    "output": "assets/images"
+  },
+  {
+    "glob": "**/*",
+    "input": "src/app/docs",
+    "output": "assets/docs"
+  }
+],
     "styles": ["src/styles.scss"],
     "scripts": []
   },
@@ -48,5 +60,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }
