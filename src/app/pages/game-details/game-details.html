@@ -1,0 +1,42 @@
+
+<main class="game-page" *ngIf="game; else gameNotFound">
+
+  <header class="game-header">
+    <a routerLink="/" class="brand">
+      ✦ {{ game.developerName }}
+    </a>
+
+    <span>{{ game.name }}</span>
+  </header>
+
+  <section class="game-hero">
+
+    <img
+      [src]="game.icon"
+      [alt]="game.name + ' icon'"
+      class="game-icon"
+    />
+
+    <h1>{{ game.name }}</h1>
+    <p>{{ game.description }}</p>
+    <p>Developed by {{ game.developerName }}</p>
+
+  </section>
+
+  <nav class="game-nav">
+    <a [routerLink]="['privacy-policy']">Privacy Policy</a>
+    <a [routerLink]="['terms']">Terms & Conditions</a>
+    <a [routerLink]="['data-deletion']">Data Deletion</a>
+    <a [routerLink]="['support']">Support</a>
+  </nav>
+
+  <section class="game-content">
+    <router-outlet></router-outlet>
+  </section>
+
+</main>
+
+<ng-template #gameNotFound>
+  <h1>Game not found</h1>
+  <a routerLink="/">Return to portfolio</a>
+</ng-template>

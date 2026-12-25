@@ -13,6 +13,16 @@ interface Project {
   demoUrl?: string;
 }
 
+interface GameProject {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  technologies: string[];
+  status: string;
+  icon: string;
+  image: string;
+}
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -100,27 +110,36 @@ export class AppComponent {
       icon: '⌁'
     },
 
-    {
-      title: 'Color Rush',
-      category: 'Game',
-      description:
-        '2D mobile arcade game featuring color matching, falling obstacles, progressive levels, lives and power systems.',
-      tags: [
-        'Unity 6',
-        'C#',
-        '2D Game',
-        'Mobile'
-      ],
-      featured: true,
-      icon: '●',
-      githubUrl: 'https://github.com/binapani/color-rush-v1',
-       demoUrl: '' // Add deployed URL
-    },
-
+   
    
 
   ];
 
+  // =====================================
+  //Game
+  // =====================================
+  readonly games: GameProject[] = [
+  {
+    id: 'sky-catch',
+  title: 'Sky Catch',
+  category: 'Mobile Arcade Game',
+  description: 'A casual mobile game developed by Sky Catch Dev.',
+  technologies: ['Unity', 'C#', 'Android'],
+  status: 'Launching',
+  icon: '☁',
+  image: 'assets/games/sky-catch/sky-catch-icon.png'
+  },
+  // {
+  //   id: 'color-rush',
+  //   title: 'Color Rush',
+  //   category: '2D Mobile Arcade Game',
+  //   description: 'A colorful arcade game featuring matching, progressive levels and power-ups.',
+  //   technologies: ['Unity 6', 'C#', '2D'],
+  //   status: 'In Development',
+  //   icon: '●',
+  //   image:""
+  // }
+];
   // =====================================
   // CORPORATE PROJECT EXPERIENCE
   // =====================================
@@ -200,7 +219,16 @@ export class AppComponent {
     }
 
   ];
+// =====================================
+  // GAME
+  // =====================================
 
+  openGame(gameId: string): void {
+  const basePath = document.querySelector('base')?.getAttribute('href') || '/';
+
+  window.location.href =
+    `${basePath}games/${gameId}`;
+}
   // =====================================
   // PERSONAL PROJECT FILTERING
   // =====================================

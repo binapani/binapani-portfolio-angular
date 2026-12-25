@@ -107,8 +107,8 @@
         </div>
 
         <div>
-          <strong>Full Stack</strong>
-          <small>Engineering</small>
+          <strong>GENAI</strong>
+          <small>Architect</small>
         </div>
 
         <div>
@@ -351,7 +351,6 @@
   <div class="skill-group">
     <label>Messaging & Distributed Systems</label>
     <div class="chips">
-      <span>Apache Kafka</span>
       <span>RabbitMQ</span>
       <span>Azure Service Bus</span>
       <span>Redis</span>
@@ -589,7 +588,76 @@
 
   </section>
 
+<!-- ================================= -->
+<!-- GAMES -->
+<!-- ================================= -->
 
+<section id="games" class="section-shell section-gap">
+
+  <div class="section-heading projects-heading">
+
+    <div>
+      <p class="eyebrow">GAME DEVELOPMENT & PUBLISHING</p>
+
+      <h3>Our Games</h3>
+
+      <p class="section-description">
+        Mobile games designed and developed under Sky Catch Dev.
+      </p>
+    </div>
+
+    <span class="project-count">
+      {{ games.length }} Games
+    </span>
+
+  </div>
+
+  <div class="project-grid">
+
+    @for (game of games; track game.id) {
+
+      <article
+        class="project-card game-card"
+        (click)="openGame(game.id)">
+
+        <div class="project-preview game-preview">
+  <img
+    [src]="game.image"
+    [alt]="game.title + ' game icon'"
+    class="game-icon"
+  />
+</div>
+
+        <div class="project-content">
+
+          <div class="project-title">
+            <h4>{{ game.title }}</h4>
+            <span>{{ game.status }}</span>
+          </div>
+
+          <p>{{ game.description }}</p>
+
+          <small>{{ game.category }}</small>
+
+          <div class="tags">
+            @for (tech of game.technologies; track tech) {
+              <span>{{ tech }}</span>
+            }
+          </div>
+
+          <div class="card-actions">
+            <span class="live">View Game Details →</span>
+          </div>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>
   <!-- ================================= -->
   <!-- CORPORATE PROJECTS -->
   <!-- ================================= -->

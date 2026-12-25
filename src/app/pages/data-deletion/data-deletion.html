@@ -1,0 +1,45 @@
+<main class="legal-page" *ngIf="game; else notFound">
+
+  <header class="header">
+    <a routerLink="/" class="brand">✦ CC Game Stud</a>
+    <span>{{ game.name }}</span>
+  </header>
+
+  <nav class="navigation">
+    <a [routerLink]="['/games', game.id, 'privacy-policy']">Privacy Policy</a>
+    <a [routerLink]="['/games', game.id, 'terms']">Terms</a>
+    <a [routerLink]="['/games', game.id, 'data-deletion']">Data Deletion</a>
+    <a [routerLink]="['/games', game.id, 'support']">Support</a>
+  </nav>
+
+  <article class="content">
+    <p class="eyebrow">{{ game.name }} · User Rights</p>
+    <h1>Data Deletion</h1>
+
+    <p>
+      This page explains how users can request deletion of information
+      associated with {{ game.name }}.
+    </p>
+
+    <h2>How to Request Data Deletion</h2>
+    <p>
+      The actual deletion process must be documented here after verifying
+      whether the game uses accounts, cloud storage or other personal data.
+    </p>
+
+    <h2>Deletion Requests</h2>
+    <p>
+      Contact: {{ game.supportEmail }}
+    </p>
+
+    <h2>Processing and Retention</h2>
+    <p>{{ game.privacyPolicy.deletion }}</p>
+
+   
+  </article>
+</main>
+
+<ng-template #notFound>
+  <h1>Game not found</h1>
+  <a routerLink="/">Return home</a>
+</ng-template>

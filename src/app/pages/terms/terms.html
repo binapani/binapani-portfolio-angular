@@ -1,0 +1,44 @@
+<main class="legal-page" *ngIf="game; else notFound">
+
+  <header class="header">
+     <a routerLink="/" class="brand">✦ {{ game.developerName }}</a>
+    <span>{{ game.name }}</span>
+  </header>
+
+  
+
+  <article class="content">
+    <p class="eyebrow">{{ game.name }} · Legal</p>
+    <h1>Terms & Conditions</h1>
+
+    <p>
+      These Terms & Conditions are intended to govern the use of
+      {{ game.name }}, published by {{ game.developerName }}.
+    </p>
+
+    <h2>Acceptance of Terms</h2>
+    <p>Final terms of acceptance and use will be specified here.</p>
+
+    <h2>Permitted Use</h2>
+    <p>Rules governing acceptable use of the game will be specified here.</p>
+
+    <h2>Intellectual Property</h2>
+    <p>Ownership and permitted use of game content will be specified here.</p>
+
+    <h2>Disclaimers and Limitations</h2>
+    <p>Applicable disclaimers and limitations will be specified here.</p>
+
+    <h2>Changes to These Terms</h2>
+    <p>Revision and notification procedures will be specified here.</p>
+
+    <h2>Contact</h2>
+    <p>{{ game.supportEmail }}</p>
+
+  
+  </article>
+</main>
+
+<ng-template #notFound>
+  <h1>Game not found</h1>
+  <a routerLink="/">Return home</a>
+</ng-template>

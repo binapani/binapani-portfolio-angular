@@ -1,0 +1,59 @@
+
+<main class="legal-page" *ngIf="game; else notFound">
+
+  <header class="header">
+    <a routerLink="/" class="brand">✦ {{ game.developerName }}</a>
+    <span>{{ game.name }}</span>
+  </header>
+
+  <article class="content">
+
+    <p class="eyebrow">{{ game.name }} · Legal</p>
+
+    <h1>Privacy Policy</h1>
+
+    <p>Effective date: {{ game.privacyPolicy.effectiveDate }}</p>
+    <p>Last updated: {{ game.privacyPolicy.lastUpdated }}</p>
+
+    <p>
+      This Privacy Policy describes how {{ game.developerName }}
+      handles information in connection with {{ game.name }}.
+    </p>
+
+    <h2>Information We Collect</h2>
+    <p>
+      This section will describe the information collected by the game,
+      including information collected automatically or through third-party
+      services, after the implementation has been verified.
+    </p>
+
+    <h2>How We Use Information</h2>
+    <p>Information usage details will be documented after verification.</p>
+
+    <h2>Third-Party Services</h2>
+    <p>
+      Advertising, analytics, crash reporting and other SDKs will be
+      disclosed here where applicable.
+    </p>
+
+    <h2>Data Retention</h2>
+    <p>{{ game.privacyPolicy.retention }}</p>
+
+    <h2>Data Deletion</h2>
+    <p>{{ game.privacyPolicy.deletion }}</p>
+
+    <h2>Contact Us</h2>
+    <p>
+      For privacy questions regarding {{ game.name }}:
+      <a [href]="'mailto:' + game.supportEmail">
+        {{ game.supportEmail }}
+      </a>
+    </p>
+
+  </article>
+</main>
+
+<ng-template #notFound>
+  <h1>Game not found</h1>
+  <a routerLink="/">Return home</a>
+</ng-template>
