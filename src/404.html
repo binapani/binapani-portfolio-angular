@@ -1,0 +1,28 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting...</title>
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var base = '/binapani-portfolio-angular/';
+
+      if (path.startsWith(base)) {
+        var route = path.substring(base.length);
+
+        var redirect =
+          base + '?/' + route +
+          window.location.search +
+          window.location.hash;
+
+        window.location.replace(redirect);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to CC Game Studio...</p>
+</body>
+</html>
